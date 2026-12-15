@@ -1,0 +1,62 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/ammcreate.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/ammcreate.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=preflight-valid result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=same-issue result=temBAD_AMM_TOKENS expected=temBAD_AMM_TOKENS status=PASS
+case=invalid-amount result=temBAD_AMM_TOKENS-modelled expected=temBAD_AMM_TOKENS-modelled status=PASS
+case=fee-at-threshold result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=fee-over-threshold result=temBAD_FEE expected=temBAD_FEE status=PASS
+case=fee-zero result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=duplicate-pool result=tecDUPLICATE expected=tecDUPLICATE status=PASS
+case=unauthorized result=tecNO_AUTH-modelled expected=tecNO_AUTH-modelled status=PASS
+case=frozen-asset result=tecFROZEN expected=tecFROZEN status=PASS
+case=no-default-ripple result=terNO_RIPPLE expected=terNO_RIPPLE status=PASS
+case=no-reserve result=tecINSUF_RESERVE_LINE expected=tecINSUF_RESERVE_LINE status=PASS
+case=unfunded result=tecUNFUNDED_AMM expected=tecUNFUNDED_AMM status=PASS
+case=lp-token-asset result=tecAMM_INVALID_TOKENS expected=tecAMM_INVALID_TOKENS status=PASS
+case=address-collision result=terADDRESS_COLLISION expected=terADDRESS_COLLISION status=PASS
+case=clawback-issuer-pre-amendment result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=clawback-issuer-post-amendment result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=initial-lp-100-400 result=200.0 expected=200.0 status=PASS
+case=initial-lp-1-1 result=1.0 expected=1.0 status=PASS
+case=initial-lp-skewed result=100.0 expected=100.0 status=PASS
+case=initial-price result=4.0 expected=4.0 status=PASS
+case=creator-auction-vote-slots result=creator expected=creator status=PASS
+manifest_entries=5
+case=shrunk-manifest missing=['report.md'] entries=4 result=ABORT before-regeneration
+case=shrunk-manifest result=True expected=True status=PASS
+case=manifest-tamper recorded=1babe1c41272ae04b25cb8bbed604e1c0b22a8351598d0794cb21b3fb25c717a actual=fb8e8b28ca8900319deac4467fcebbbe9bf23043e38ab8e2e33b15790f30d4ec result=ABORT before-regeneration
+case=manifest-tamper result=True expected=True status=PASS
+cases=24 passed=24
+harness=PASS
+report.md: OK
+README.md: OK
+harness/ammcreate.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/ammcreate.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/ammcreate.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
